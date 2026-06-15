@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arvind Dhasappan — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --void:#050508;
+  --deep:#07070f;
+  --card:#0e0e1c;
+  --card2:#111120;
+  --violet:#7c3aed;
+  --violet-dim:#5b21b6;
+  --plasma:#e879f9;
+  --green:#06ffa5;
+  --orange:#ff6b35;
+  --text:#f0f0ff;
+  --muted:#6b7280;
+  --muted2:#374151;
+  --font:'Plus Jakarta Sans',sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--void);color:var(--text);font-family:var(--font);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased}
+
+/* ── CURSOR ── */
+#cur-outer{position:fixed;width:40px;height:40px;border:1.5px solid rgba(124,58,237,.55);border-radius:50%;pointer-events:none;z-index:9999;will-change:transform;top:0;left:0;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s,background .3s}
+#cur-dot{position:fixed;width:5px;height:5px;background:var(--plasma);border-radius:50%;pointer-events:none;z-index:9999;top:0;left:0;transform:translate(-50%,-50%)}
+body.hov #cur-outer{width:58px;height:58px;border-color:var(--plasma);background:rgba(232,121,249,.05)}
+
+/* ── AMBIENT GLOW ── */
+#mag-glow{position:fixed;width:700px;height:700px;border-radius:50%;pointer-events:none;z-index:0;top:0;left:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(124,58,237,.06) 0%,transparent 65%);transition:top .9s cubic-bezier(.23,1,.32,1),left .9s cubic-bezier(.23,1,.32,1);will-change:top,left}
+
+/* ── NOISE ── */
+body::before{content:'';position:fixed;inset:0;z-index:8999;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+
+/* ── GRID LINES ── */
+.grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.018;background-image:linear-gradient(rgba(124,58,237,1) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,1) 1px,transparent 1px);background-size:72px 72px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(5,5,8,.82);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-color:rgba(255,255,255,.05)}
+.nav-logo{font-size:1.1rem;font-weight:800;letter-spacing:-.5px;text-decoration:none;color:var(--text);flex-shrink:0}
+.nav-logo em{font-style:normal;color:var(--violet)}
+
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;transition:color .2s;position:relative;padding-bottom:2px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:linear-gradient(90deg,var(--violet),var(--plasma));transition:width .3s;border-radius:2px}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{font-size:.8rem;font-weight:700;padding:.5rem 1.4rem;border-radius:8px;background:linear-gradient(135deg,var(--violet),#6d28d9);color:#fff;text-decoration:none;letter-spacing:.03em;transition:all .3s;box-shadow:0 4px 16px rgba(124,58,237,.3);flex-shrink:0}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.5)}
+
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;z-index:600}
+.nav-hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.nav-mobile-menu{position:fixed;inset:0;z-index:490;background:rgba(5,5,8,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s}
+.nav-mobile-menu.open{opacity:1;pointer-events:all}
+.nav-mobile-menu a{color:var(--text);text-decoration:none;font-size:1.5rem;font-weight:700;letter-spacing:-.3px;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s,color .2s}
+.nav-mobile-menu.open a{opacity:1;transform:none}
+.nav-mobile-menu.open a:nth-child(1){transition-delay:.05s}
+.nav-mobile-menu.open a:nth-child(2){transition-delay:.1s}
+.nav-mobile-menu.open a:nth-child(3){transition-delay:.15s}
+.nav-mobile-menu.open a:nth-child(4){transition-delay:.2s}
+.nav-mobile-menu.open a:nth-child(5){transition-delay:.25s}
+.nav-mobile-menu.open a:nth-child(6){transition-delay:.3s}
+.nav-mobile-menu a:hover{color:var(--plasma)}
+.nav-mobile-cta{margin-top:.5rem;padding:.8rem 2.5rem;border-radius:8px;background:linear-gradient(135deg,var(--violet),#6d28d9);color:#fff;font-weight:700;font-size:1rem;text-decoration:none}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;z-index:1;overflow:hidden}
+
+.hero-spine{position:absolute;left:0;top:0;bottom:0;width:52px;display:flex;align-items:center;justify-content:center;border-right:1px solid rgba(255,255,255,.04);z-index:2}
+.spine-text{writing-mode:vertical-rl;font-size:.62rem;font-weight:700;letter-spacing:.28em;color:var(--muted2);text-transform:uppercase;transform:rotate(180deg)}
+
+.hero-left{padding:130px 5% 80px 7%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-right-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 60% 50%,rgba(124,58,237,.1),transparent 70%)}
+
+.status-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .95rem;border-radius:100px;border:1px solid rgba(6,255,165,.22);background:rgba(6,255,165,.04);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:2.2rem;width:fit-content;backdrop-filter:blur(4px)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green),0 0 22px rgba(6,255,165,.35);animation:breathe 2.5s ease-in-out infinite;flex-shrink:0}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.4}}
+
+.hero-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--violet);margin-bottom:1.1rem;font-family:monospace}
+
+.hero-title{font-size:clamp(2.6rem,4.8vw,5.2rem);font-weight:800;line-height:1.05;letter-spacing:-2.5px;margin-bottom:2rem}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:.05em}
+.hero-title .word{display:inline-block;transform:translateY(110%);animation:slideUp .95s cubic-bezier(.16,1,.3,1) forwards}
+.hero-title .line:nth-child(1) .word{animation-delay:.08s}
+.hero-title .line:nth-child(2) .word{animation-delay:.2s}
+.hero-title .line:nth-child(3) .word{animation-delay:.32s}
+.hero-title .line:nth-child(4) .word{animation-delay:.44s}
+.hero-title .w-violet{color:var(--violet)}
+.hero-title .w-plasma{background:linear-gradient(90deg,var(--violet),var(--plasma));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+@keyframes slideUp{to{transform:translateY(0)}}
+
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.8;max-width:480px;margin-bottom:2.5rem;opacity:0;animation:fadeIn 1s .65s forwards}
+@keyframes fadeIn{to{opacity:1}}
+
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeIn 1s .85s forwards}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.88rem 2rem;border-radius:10px;background:linear-gradient(135deg,var(--violet),#6d28d9);color:#fff;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .35s;letter-spacing:.02em;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(124,58,237,.35);font-family:var(--font)}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--plasma),var(--violet));opacity:0;transition:opacity .35s}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(124,58,237,.5)}
+.btn-primary:hover::before{opacity:1}
+.btn-primary span{position:relative;z-index:1}
+.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;padding:.88rem 2rem;border-radius:10px;border:1px solid rgba(255,255,255,.12);color:var(--text);font-weight:600;font-size:.9rem;text-decoration:none;transition:all .3s;background:transparent;font-family:var(--font)}
+.btn-ghost:hover{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.07);transform:translateY(-2px)}
+
+.hero-metrics{display:flex;gap:2.5rem;flex-wrap:wrap;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.06);opacity:0;animation:fadeIn 1s 1.05s forwards}
+.metric-val{font-size:2.2rem;font-weight:800;letter-spacing:-1px;line-height:1}
+.metric-val em{font-style:normal;background:linear-gradient(135deg,var(--violet),var(--plasma));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.metric-label{font-size:.7rem;color:var(--muted);margin-top:.3rem;letter-spacing:.05em;font-weight:500}
+
+/* Terminal */
+.hero-terminal{position:relative;z-index:2;width:88%;max-width:500px}
+.terminal-card{background:#09091a;border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 0 1px rgba(124,58,237,.1),inset 0 1px 0 rgba(255,255,255,.04);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.t-header{padding:.75rem 1rem;background:#06060f;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:.5rem}
+.t-dot{width:10px;height:10px;border-radius:50%}
+.t-dot.r{background:#ff5f57}.t-dot.y{background:#ffbd2e}.t-dot.g{background:#28c840}
+.t-title{font-size:.7rem;color:var(--muted2);margin-left:.5rem;font-family:monospace;letter-spacing:.05em}
+.t-body{padding:1.5rem;font-family:monospace;font-size:.82rem;line-height:1.9;min-height:300px}
+.t-line{display:flex;gap:.5rem;opacity:0;animation:appear .05s forwards}
+.t-line.d0{animation-delay:.5s}.t-line.d1{animation-delay:1s}.t-line.d2{animation-delay:1.5s}.t-line.d3{animation-delay:2s}.t-line.d4{animation-delay:2.5s}.t-line.d5{animation-delay:3s}.t-line.d6{animation-delay:3.5s}.t-line.d7{animation-delay:4s}.t-line.d8{animation-delay:4.5s}.t-line.d9{animation-delay:5s}
+@keyframes appear{to{opacity:1}}
+.t-prompt{color:var(--green)}.t-cmd{color:var(--text)}.t-key{color:var(--plasma)}.t-val{color:#93c5fd}.t-str{color:#86efac}.t-num{color:var(--orange)}.t-comment{color:var(--muted2)}
+.t-cursor{display:inline-block;width:8px;height:1em;background:var(--green);vertical-align:middle;animation:blink .8s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.hero-glow-orb{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.16),rgba(232,121,249,.06),transparent 70%);filter:blur(50px);z-index:1;animation:orbPulse 4s ease-in-out infinite}
+@keyframes orbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+.profile-chip{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:rgba(14,14,28,.9);border:1px solid rgba(255,255,255,.1);border-radius:60px;padding:.55rem 1.2rem .55rem .6rem;display:flex;align-items:center;gap:.8rem;z-index:3;box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 0 1px rgba(124,58,237,.1);backdrop-filter:blur(12px)}
+.profile-chip-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--plasma));display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;flex-shrink:0;border:2px solid rgba(255,255,255,.1)}
+.profile-chip-text .name{font-size:.8rem;font-weight:700}
+.profile-chip-text .role{font-size:.65rem;color:var(--muted)}
+
+/* ── TICKER ── */
+.ticker-wrap{position:relative;z-index:1;overflow:hidden;padding:.8rem 0;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.01)}
+.ticker-track{display:flex;width:max-content;animation:tickerMove 28s linear infinite}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:1rem;padding:0 2rem;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);white-space:nowrap}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--violet);flex-shrink:0}
+
+/* ── SECTION BASE ── */
+section{position:relative;z-index:1}
+.section-label{font-size:.66rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--violet);margin-bottom:.85rem;font-family:monospace}
+.section-title{font-size:clamp(2rem,4vw,3.4rem);font-weight:800;letter-spacing:-1.5px;line-height:1.08}
+.section-title .accent{background:linear-gradient(90deg,var(--violet),var(--plasma));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-sub{color:var(--muted);line-height:1.72;font-size:.95rem;max-width:540px;margin-top:1rem}
+
+/* Reveal */
+[data-reveal]{opacity:0;transform:translateY(36px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+[data-reveal="left"]{transform:translateX(-36px)}
+[data-reveal="right"]{transform:translateX(36px)}
+[data-reveal].revealed{opacity:1;transform:none}
+[data-delay="1"]{transition-delay:.1s}[data-delay="2"]{transition-delay:.2s}[data-delay="3"]{transition-delay:.3s}[data-delay="4"]{transition-delay:.4s}[data-delay="5"]{transition-delay:.5s}
+
+/* ── SERVICES ── */
+.services{padding:130px 5% 130px 7%}
+.services::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(124,58,237,.3),transparent)}
+.services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4.5rem;flex-wrap:wrap;gap:2rem}
+.services-scroller{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+
+.svc-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:2.4rem;cursor:pointer;position:relative;overflow:hidden;transition:all .45s cubic-bezier(.16,1,.3,1)}
+.svc-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(124,58,237,.13),transparent 55%);opacity:0;transition:opacity .4s}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--plasma));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1);border-radius:0 0 1px 1px}
+.svc-card:hover{transform:translateY(-7px);border-color:rgba(124,58,237,.28);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(124,58,237,.1),inset 0 1px 0 rgba(255,255,255,.04)}
+.svc-card:hover::before{opacity:1}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-card.featured{background:linear-gradient(145deg,rgba(124,58,237,.14),rgba(232,121,249,.05),var(--card));border-color:rgba(124,58,237,.22)}
+.svc-card.featured::after{transform:scaleX(1)}
+
+.svc-num{font-size:.62rem;font-weight:700;letter-spacing:.2em;color:var(--muted2);font-family:monospace;margin-bottom:1.4rem;display:flex;justify-content:space-between;align-items:center}
+.svc-arrow{opacity:0;transform:translateX(-6px) translateY(6px);transition:all .35s;font-size:.85rem}
+.svc-card:hover .svc-arrow{opacity:1;transform:none;color:var(--plasma)}
+
+.svc-icon{width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.4rem;transition:transform .35s,background .35s,border-color .35s}
+.svc-card:hover .svc-icon{transform:scale(1.08) rotate(-7deg);background:rgba(124,58,237,.14);border-color:rgba(124,58,237,.2)}
+.svc-card.featured .svc-icon{background:rgba(124,58,237,.18);border-color:rgba(124,58,237,.25)}
+
+.svc-card h3{font-size:1.18rem;font-weight:700;margin-bottom:.7rem;letter-spacing:-.3px}
+.svc-card p{color:var(--muted);font-size:.86rem;line-height:1.7}
+.svc-tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
+.svc-tag{font-size:.65rem;padding:.24rem .6rem;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:var(--muted2);font-weight:600;letter-spacing:.04em;transition:all .3s}
+.svc-card:hover .svc-tag{border-color:rgba(124,58,237,.2);color:rgba(196,181,253,.85)}
+.svc-card.featured .svc-tag{background:rgba(124,58,237,.09);border-color:rgba(124,58,237,.2);color:rgba(196,181,253,1)}
+
+/* ── ABOUT ── */
+.about{padding:130px 5% 130px 7%;background:var(--deep);position:relative;overflow:hidden}
+.about::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent)}
+.about::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent)}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center;max-width:1200px;margin:0 auto}
+
+.about-visual{position:relative}
+.about-visual::before{content:'';position:absolute;inset:-3px;border-radius:27px;background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(232,121,249,.15),transparent 55%);z-index:-1;filter:blur(2px)}
+
+.about-img-frame{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.about-img-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0f0f2a,#1a0a2e)}
+.about-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(7,7,15,.97));z-index:1}
+.about-img-text{position:absolute;bottom:0;left:0;right:0;padding:2rem;z-index:2}
+.about-img-text .tag-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.85rem}
+.about-img-text .tag{padding:.3rem .75rem;border-radius:6px;font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.tag.violet{background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.3);color:#c4b5fd}
+.tag.green{background:rgba(6,255,165,.1);border:1px solid rgba(6,255,165,.22);color:var(--green)}
+.about-img-text h3{font-size:1.55rem;font-weight:800;letter-spacing:-.5px}
+.about-img-text p{font-size:.82rem;color:var(--muted);margin-top:.25rem;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+
+.stat-float{position:absolute;background:rgba(10,10,22,.92);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1rem 1.3rem;z-index:3;box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.stat-float.top-right{top:-22px;right:-32px}
+.stat-float.bottom-left{bottom:90px;left:-32px}
+.stat-float .sf-num{font-size:1.85rem;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,var(--violet),var(--plasma));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-float .sf-label{font-size:.68rem;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.fa{animation:floatStat 5s ease-in-out infinite}
+.fa:nth-child(3){animation-delay:2s}
+@keyframes floatStat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+.about-content{display:flex;flex-direction:column;gap:1.8rem}
+.about-content p{color:var(--muted);line-height:1.82;font-size:.95rem}
+.about-content p strong{color:var(--text);font-weight:700}
+
+.about-pills{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.3rem}
+.about-pill{padding:.38rem 1rem;border-radius:100px;font-size:.76rem;font-weight:600;background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.18);color:rgba(196,181,253,.85);letter-spacing:.03em;transition:all .3s}
+.about-pill:hover{background:rgba(124,58,237,.14);border-color:rgba(124,58,237,.35)}
+
+/* ── SKILLS ── */
+.skills{padding:130px 5%}
+.skills-inner{max-width:1200px;margin:0 auto}
+.skills-top{text-align:center;margin-bottom:5rem}
+
+.skills-marquee-wrap{overflow:hidden;mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);margin-bottom:1.4rem}
+.skills-track{display:flex;gap:1.3rem;width:max-content}
+.skills-track.fwd{animation:marquee1 24s linear infinite}
+.skills-track.rev{animation:marquee1 29s linear infinite reverse}
+@keyframes marquee1{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.skill-pill{display:flex;align-items:center;gap:.75rem;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:.78rem 1.35rem;white-space:nowrap;transition:all .35s;cursor:default}
+.skill-pill:hover{border-color:rgba(124,58,237,.3);transform:translateY(-4px);background:rgba(124,58,237,.07);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.skill-pill img{width:26px;height:26px;object-fit:contain}
+.skill-pill span{font-size:.8rem;font-weight:600;color:var(--muted);transition:color .3s}
+.skill-pill:hover span{color:var(--text)}
+
+.skills-exp-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:5rem;border:1px solid rgba(255,255,255,.07);border-radius:22px;overflow:hidden;background:var(--card)}
+.exp-cell{padding:2.8rem 2rem;text-align:center;position:relative;transition:background .35s}
+.exp-cell+.exp-cell{border-left:1px solid rgba(255,255,255,.06)}
+.exp-cell:hover{background:var(--card2)}
+.exp-cell::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:40%;height:2px;background:linear-gradient(90deg,transparent,var(--violet),transparent);opacity:0;transition:opacity .35s}
+.exp-cell:hover::before{opacity:1}
+.exp-big{font-size:3.6rem;font-weight:800;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,#fff 30%,rgba(255,255,255,.55));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.exp-unit{background:linear-gradient(135deg,var(--violet),var(--plasma));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:2.2rem}
+.exp-lbl{font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-top:.55rem}
+
+/* ── PORTFOLIO ── */
+.portfolio{padding:130px 5% 130px 7%;background:var(--deep);position:relative}
+.portfolio::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent)}
+.portfolio-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4.5rem;flex-wrap:wrap;gap:2rem}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.p-card{position:relative;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:all .45s cubic-bezier(.16,1,.3,1)}
+.p-card:hover{transform:translateY(-7px);box-shadow:0 36px 72px rgba(0,0,0,.55),0 0 0 1px rgba(124,58,237,.15);border-color:rgba(124,58,237,.22)}
+.p-card-media{width:100%;aspect-ratio:16/9;background:#07071a;overflow:hidden;position:relative}
+.p-card-media video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ── CONTACT ── */
+.contact{padding:130px 5%;max-width:940px;margin:0 auto}
+.contact-shell{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:28px;overflow:hidden;position:relative;box-shadow:0 60px 120px rgba(0,0,0,.5)}
+.contact-shell::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--violet),var(--plasma),transparent)}
+.contact-glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.07),transparent 70%);top:-260px;right:-180px;pointer-events:none}
+.contact-top{padding:3.5rem 3.5rem 0;text-align:center;position:relative;z-index:1}
+.contact-top .section-sub{margin:1rem auto 0;max-width:460px}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;padding:2.5rem 3.5rem 3.5rem;position:relative;z-index:1}
+.fg{display:flex;flex-direction:column;gap:.5rem}
+.fg.span2{grid-column:span 2}
+.fg label{font-size:.67rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2)}
+.fg input,.fg textarea{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:1rem 1.2rem;color:var(--text);font-size:.92rem;font-family:var(--font);transition:all .3s;resize:vertical;outline:none}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--muted2)}
+.fg input:focus,.fg textarea:focus{border-color:rgba(124,58,237,.5);background:rgba(124,58,237,.05);box-shadow:0 0 0 4px rgba(124,58,237,.1)}
+.contact-submit{grid-column:span 2;margin-top:.4rem}
+.contact-submit .btn-primary{width:100%;justify-content:center;padding:1.1rem;font-size:.95rem;letter-spacing:.04em}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid rgba(255,255,255,.06);padding:2rem 5%;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;flex-wrap:wrap;gap:1rem}
+.f-logo{font-size:1.1rem;font-weight:800;color:var(--text)}
+.f-logo em{font-style:normal;color:var(--violet)}
+footer p{font-size:.76rem;color:var(--muted2)}
+.f-socials{display:flex;gap:.8rem}
+.f-social{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:all .3s;text-decoration:none}
+.f-social:hover{background:rgba(124,58,237,.12);border-color:rgba(124,58,237,.3);transform:translateY(-3px)}
+.f-social img{width:15px;height:15px;object-fit:contain}
+
+/* ── FLOATING CONTACT BUTTONS (NEW) ── */
+.float-contact{
+  position:fixed;bottom:2rem;right:2rem;
+  display:flex;flex-direction:column;gap:.75rem;
+  z-index:8000;
+}
+.float-btn{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  transition:transform .3s,box-shadow .3s;
+  position:relative;
+}
+.float-btn:hover{transform:translateY(-4px) scale(1.08);box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.float-btn svg{width:26px;height:26px;fill:#fff;flex-shrink:0}
+
+/* tooltip */
+.float-btn::before{
+  content:attr(data-tip);
+  position:absolute;right:62px;top:50%;transform:translateY(-50%);
+  background:rgba(14,14,28,.95);border:1px solid rgba(255,255,255,.1);
+  color:var(--text);font-size:.72rem;font-weight:600;
+  padding:.35rem .8rem;border-radius:8px;white-space:nowrap;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;
+  transform:translateY(-50%) translateX(6px);
+  font-family:var(--font);
+}
+.float-btn:hover::before{opacity:1;transform:translateY(-50%) translateX(0)}
+
+.float-btn.wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.float-btn.ph{background:linear-gradient(135deg,#7c3aed,#6d28d9)}
+
+/* ── MODALS ── */
+.modal-bg{position:fixed;inset:0;z-index:8000;background:rgba(5,5,8,.93);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .35s}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:24px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;transform:translateY(28px) scale(.97);transition:transform .4s cubic-bezier(.16,1,.3,1);position:relative}
+.modal-bg.open .modal{transform:none}
+.modal::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,var(--violet),var(--plasma),transparent)}
+.modal-hd{padding:2.5rem 2.5rem 0;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.modal-hd-left{display:flex;align-items:center;gap:1.2rem}
+.modal-icon{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(232,121,249,.12));border:1px solid rgba(124,58,237,.22);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.modal-hd h2{font-size:1.55rem;font-weight:800;letter-spacing:-.5px}
+.modal-hd .tagline{font-size:.84rem;color:var(--muted);margin-top:.25rem}
+.modal-close{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:var(--text);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;font-family:var(--font);flex-shrink:0}
+.modal-close:hover{background:rgba(255,255,255,.12)}
+.modal-body{padding:2rem 2.5rem 2.5rem}
+.modal-desc{color:var(--muted);font-size:.91rem;line-height:1.75;margin-bottom:2rem}
+.pkg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.pkg{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1.4rem;transition:border-color .3s}
+.pkg.hot{border-color:rgba(124,58,237,.28);background:rgba(124,58,237,.05)}
+.pkg-name{font-size:.8rem;font-weight:700;margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem}
+.pkg-badge{font-size:.58rem;background:linear-gradient(135deg,var(--violet),var(--plasma));border-radius:4px;padding:.14rem .5rem;font-weight:700}
+.pkg-price{font-size:1.75rem;font-weight:800;letter-spacing:-1px;color:var(--violet);margin:.5rem 0 .9rem}
+.pkg-price small{font-size:.78rem;color:var(--muted);font-weight:400}
+.pkg-features{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.pkg-features li{font-size:.78rem;color:var(--muted);display:flex;gap:.5rem;align-items:flex-start;line-height:1.45}
+.pkg-features li::before{content:'✓';color:var(--green);font-weight:800;flex-shrink:0;font-size:.72rem;margin-top:.12rem}
+.modal-divider{border:none;border-top:1px solid rgba(255,255,255,.06);margin:1.4rem 0}
+.modal-lbl{font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--violet);margin-bottom:.75rem;font-family:monospace}
+.modal-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:2rem}
+.modal-tag{font-size:.7rem;padding:.24rem .68rem;border-radius:5px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:var(--muted);font-weight:600}
+.modal-cta-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 1.8rem;background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.12);border-radius:14px;flex-wrap:wrap}
+.modal-cta-bar p{font-size:.84rem;color:var(--muted);line-height:1.55}
+.modal-cta-bar a{text-decoration:none;flex-shrink:0}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--void)}
+::-webkit-scrollbar-thumb{background:var(--violet);border-radius:3px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1180px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:120px 5% 80px 7%}
+  .about-grid{gap:5rem}
+  .services-scroller{grid-template-columns:1fr 1fr}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+  .skills-exp-bar{grid-template-columns:repeat(2,1fr)}
+  .exp-cell:nth-child(2){border-left:1px solid rgba(255,255,255,.06)}
+  .exp-cell:nth-child(3){border-top:1px solid rgba(255,255,255,.06);border-left:none}
+  .exp-cell:nth-child(4){border-top:1px solid rgba(255,255,255,.06)}
+}
+@media(max-width:900px){
+  nav{padding:0 5%}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  .hero-left{padding:110px 5% 70px}
+  .services,.skills,.portfolio,.contact,footer{padding-left:5%;padding-right:5%}
+  .about,.portfolio{padding-left:5%;padding-right:5%}
+  .about-grid{grid-template-columns:1fr;gap:3.5rem}
+  .stat-float.top-right{right:-10px;top:-12px}
+  .stat-float.bottom-left{left:-10px}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-top{padding:2.5rem 2.5rem 0}
+  .contact-form{padding:2rem 2.5rem 2.5rem;grid-template-columns:1fr}
+  .fg.span2{grid-column:span 1}
+  .contact-submit{grid-column:span 1}
+  .pkg-row{grid-template-columns:1fr}
+  .modal-hd,.modal-body{padding-left:1.8rem;padding-right:1.8rem}
+}
+@media(max-width:640px){
+  .hero-title{font-size:2.4rem;letter-spacing:-1.5px}
+  .hero-metrics{gap:1.8rem}
+  .metric-val{font-size:1.9rem}
+  .services-scroller{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr}
+  .skills-exp-bar{grid-template-columns:1fr 1fr;border-radius:18px}
+  .exp-cell:nth-child(3){border-left:none}
+  .exp-cell:nth-child(4){border-left:1px solid rgba(255,255,255,.06)}
+  .exp-big{font-size:2.8rem}
+  .section-title{font-size:1.9rem;letter-spacing:-1px}
+  .about-grid{gap:2.5rem}
+  .stat-float.top-right{display:none}
+  .stat-float.bottom-left{display:none}
+  .contact-top{padding:2rem 1.5rem 0}
+  .contact-form{padding:1.5rem}
+  .contact-shell{border-radius:20px}
+  footer{flex-direction:column;text-align:center;align-items:center}
+  .modal-bg{padding:1rem}
+  .modal{border-radius:18px;max-height:92vh}
+  .modal-hd,.modal-body{padding:1.4rem}
+  .pkg-row{gap:.75rem}
+  .float-contact{bottom:1.2rem;right:1.2rem}
+  .float-btn{width:46px;height:46px}
+  .float-btn svg{width:22px;height:22px}
+}
+@media(max-width:400px){
+  .hero-title{font-size:2.1rem}
+  .btn-primary,.btn-ghost{padding:.8rem 1.5rem;font-size:.85rem}
+  .hero-btns{gap:.75rem}
+  .status-pill{font-size:.62rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cur-outer"></div>
+<div id="cur-dot"></div>
+<div id="mag-glow"></div>
+<div class="grid-lines"></div>
+
+<!-- Mobile menu -->
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#contact" class="nav-mobile-cta" onclick="closeMobile()">Hire Me →</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">Arvind<em>Dhasappan</em></a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <a href="#contact" class="nav-cta">Hire Me</a>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-spine">
+    <span class="spine-text">Full Stack Developer</span>
+  </div>
+  <div class="hero-left">
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      Available for new projects
+    </div>
+    <div class="hero-eyebrow">// hello world</div>
+    <h1 class="hero-title">
+      <span class="line"><span class="word">Crafting</span></span>
+      <span class="line"><span class="word w-plasma">Digital</span></span>
+      <span class="line"><span class="word">Experiences</span></span>
+      <span class="line"><span class="word w-violet">That Convert.</span></span>
+    </h1>
+    <p class="hero-sub">Full-stack developer building high-performance web applications, SaaS platforms, and digital products that look extraordinary and work flawlessly.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary"><span>Start a Project</span><span>→</span></a>
+      <a href="#portfolio" class="btn-ghost">View Work</a>
+    </div>
+    <div class="hero-metrics">
+      <div>
+        <div class="metric-val"><em>8</em>+</div>
+        <div class="metric-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="metric-val"><em>9</em>+</div>
+        <div class="metric-label">Projects Shipped</div>
+      </div>
+      <div>
+        <div class="metric-val"><em>1.5</em>yrs</div>
+        <div class="metric-label">Experience</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-glow-orb"></div>
+    <div class="hero-terminal">
+      <div class="terminal-card">
+        <div class="t-header">
+          <div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div>
+          <span class="t-title">~/arvind — zsh</span>
+        </div>
+        <div class="t-body">
+          <div class="t-line d0"><span class="t-prompt">~/dev</span><span class="t-cmd"> $ whoami</span></div>
+          <div class="t-line d1"><span class="t-val">Arvind Dhasappan — Full Stack Developer</span></div>
+          <div class="t-line d2"><span class="t-prompt">~/dev</span><span class="t-cmd"> $ cat skills.json</span></div>
+          <div class="t-line d3"><span class="t-key">{</span></div>
+          <div class="t-line d4"><span>&nbsp;&nbsp;</span><span class="t-key">"stack": </span><span class="t-str">["React","Next.js","Node"]</span></div>
+          <div class="t-line d5"><span>&nbsp;&nbsp;</span><span class="t-key">"db": </span><span class="t-str">["MongoDB","PostgreSQL"]</span></div>
+          <div class="t-line d6"><span>&nbsp;&nbsp;</span><span class="t-key">"exp": </span><span class="t-num">1.5</span><span class="t-comment"> // years</span></div>
+          <div class="t-line d7"><span>&nbsp;&nbsp;</span><span class="t-key">"open_to_work": </span><span class="t-val">true</span></div>
+          <div class="t-line d8"><span class="t-key">}</span></div>
+          <div class="t-line d9"><span class="t-prompt">~/dev</span><span class="t-cmd"> $ </span><span class="t-cursor"></span></div>
+        </div>
+      </div>
+      <div class="profile-chip">
+        <div class="profile-chip-av">AD</div>
+        <div class="profile-chip-text">
+          <div class="name">Arvind Dhasappan</div>
+          <div class="role">Full Stack Developer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="ticker-dot"></span>Web Development</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>UI/UX Design</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>SEO Optimization</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Mobile Apps</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Video Editing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Logo Design</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>E-Commerce</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Database Architecture</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Web Development</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>UI/UX Design</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>SEO Optimization</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Mobile Apps</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Video Editing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Logo Design</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>E-Commerce</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Database Architecture</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header" data-reveal>
+    <div>
+      <div class="section-label">// what I offer</div>
+      <h2 class="section-title">Services Built<br>for <span class="accent">Real Results</span></h2>
+    </div>
+    <p class="section-sub" style="max-width:360px">Each service is crafted end-to-end with obsessive attention to performance, aesthetics, and outcomes.</p>
+  </div>
+  <div class="services-scroller">
+    <div class="svc-card featured" data-reveal data-delay="1" onclick="openModal('web-app')">
+      <div class="svc-num">01 <span class="svc-arrow">↗</span></div>
+      <div class="svc-icon">💻</div>
+      <h3>Web Application</h3>
+      <p>Full-stack web apps tailored to your exact requirements — from MVPs to enterprise-scale platforms with complex state management.</p>
+      <div class="svc-tag-row"><span class="svc-tag">React</span><span class="svc-tag">Next.js</span><span class="svc-tag">Node.js</span><span class="svc-tag">Databases</span></div>
+    </div>
+    <div class="svc-card" data-reveal data-delay="2" onclick="openModal('web-dev')">
+      <div class="svc-num">02 <span class="svc-arrow">↗</span></div>
+      <div class="svc-icon">📈</div>
+      <h3>Web Development</h3>
+      <p>Scalable, clean-coded custom websites built for long-term growth — static, dynamic, or e-commerce powered.</p>
+      <div class="svc-tag-row"><span class="svc-tag">HTML/CSS</span><span class="svc-tag">CMS</span><span class="svc-tag">WooCommerce</span></div>
+    </div>
+    <div class="svc-card" data-reveal data-delay="3" onclick="openModal('seo')">
+      <div class="svc-num">03 <span class="svc-arrow">↗</span></div>
+      <div class="svc-icon">🔍</div>
+      <h3>SEO Optimization</h3>
+      <p>Data-driven strategies that grow your organic traffic, improve rankings, and build sustainable online visibility.</p>
+      <div class="svc-tag-row"><span class="svc-tag">Technical</span><span class="svc-tag">On-Page</span><span class="svc-tag">Link Building</span></div>
+    </div>
+    <div class="svc-card" data-reveal data-delay="2" onclick="openModal('logo')">
+      <div class="svc-num">04 <span class="svc-arrow">↗</span></div>
+      <div class="svc-icon">✏️</div>
+      <h3>Logo & Brand Design</h3>
+      <p>Memorable, professional identities that make your brand impossible to forget — from first sketch to full brand system.</p>
+      <div class="svc-tag-row"><span class="svc-tag">Identity</span><span class="svc-tag">Logo</span><span class="svc-tag">Guidelines</span></div>
+    </div>
+    <div class="svc-card" data-reveal data-delay="3" onclick="openModal('graphic')">
+      <div class="svc-num">05 <span class="svc-arrow">↗</span></div>
+      <div class="svc-icon">🎨</div>
+      <h3>Graphic Design</h3>
+      <p>Polished, on-brand visual content — social media, banners, presentations, and marketing materials that convert.</p>
+      <div class="svc-tag-row"><span class="svc-tag">Social</span><span class="svc-tag">Print</span><span class="svc-tag">Motion</span></div>
+    </div>
+    <div class="svc-card" data-reveal data-delay="4" onclick="openModal('video')">
+      <div class="svc-num">06 <span class="svc-arrow">↗</span></div>
+      <div class="svc-icon">🎬</div>
+      <h3>Video Editing</h3>
+      <p>Raw footage transformed into compelling stories with colour grading, motion graphics, and professional sound design.</p>
+      <div class="svc-tag-row"><span class="svc-tag">Premiere</span><span class="svc-tag">After Effects</span><span class="svc-tag">Short Form</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual" data-reveal="left">
+      <div class="about-img-frame">
+        <div class="about-img-bg"></div>
+        <img src="images/profile.jpeg" alt="Arvind Dhasappan" style="width:100%;height:130%;object-fit:cover;position:relative;z-index:0" onerror="this.style.display='none'">
+        <div class="about-img-overlay"></div>
+        <div class="about-img-text">
+          <div class="tag-row"><span class="tag green">Open to Work</span></div>
+          <h3>Arvind Dhasappan</h3>
+          <p>Web Developer & Freelancer</p>
+        </div>
+      </div>
+      <div class="stat-float top-right fa">
+        <div class="sf-num">9+</div>
+        <div class="sf-label">Projects</div>
+      </div>
+      <div class="stat-float bottom-left fa">
+        <div class="sf-num">8+</div>
+        <div class="sf-label">Clients</div>
+      </div>
+    </div>
+    <div class="about-content" data-reveal="right">
+      <div>
+        <div class="section-label">// about me</div>
+        <h2 class="section-title">The Developer<br>Behind the <span class="accent">Code</span></h2>
+      </div>
+      <p>As a <strong>Full Stack Web Developer</strong>, I design and build complete web applications from first pixel to final deployment — intuitive interfaces, clean server-side code, and databases that scale.</p>
+      <p>With <strong>1.5 years of hands-on experience</strong> across 9+ projects, I've developed a sharp instinct for turning complex business problems into elegant technical solutions — fast.</p>
+      <p>I work with <strong>startups, agencies, and established brands</strong> who need a developer that communicates clearly, ships on time, and cares deeply about quality.</p>
+      <div class="about-pills">
+        <span class="about-pill">React & Next.js</span>
+        <span class="about-pill">Node.js</span>
+        <span class="about-pill">MongoDB</span>
+        <span class="about-pill">PostgreSQL</span>
+        <span class="about-pill">UI/UX Design</span>
+        <span class="about-pill">DevOps</span>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="#contact" class="btn-primary" style="text-decoration:none"><span>Work With Me</span><span>→</span></a>
+        <a href="#" class="btn-ghost" onclick="downloadCV(event)">Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="skills-inner">
+    <div class="skills-top" data-reveal>
+      <div class="section-label">// tech stack</div>
+      <h2 class="section-title">Tools I <span class="accent">Master</span></h2>
+      <p class="section-sub" style="margin:1rem auto 0;text-align:center">A curated set of technologies I use to build production-ready applications.</p>
+    </div>
+    <div class="skills-marquee-wrap" data-reveal>
+      <div class="skills-track fwd">
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"><span>HTML5</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3"><span>CSS3</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS"><span>JavaScript</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"><span>React</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" style="filter:invert(1)" alt="Next.js"><span>Next.js</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node"><span>Node.js</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original-wordmark.svg" alt="Tailwind"><span>Tailwind CSS</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="Mongo"><span>MongoDB</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"><span>HTML5</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3"><span>CSS3</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS"><span>JavaScript</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"><span>React</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" style="filter:invert(1)" alt="Next.js"><span>Next.js</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node"><span>Node.js</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original-wordmark.svg" alt="Tailwind"><span>Tailwind CSS</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="Mongo"><span>MongoDB</span></div>
+      </div>
+    </div>
+    <div class="skills-marquee-wrap" data-reveal data-delay="1">
+      <div class="skills-track rev">
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PG"><span>PostgreSQL</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TS"><span>TypeScript</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma"><span>Figma</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"><span>Docker</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"><span>Git</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux"><span>Linux</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" alt="GraphQL"><span>GraphQL</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" alt="Redux"><span>Redux</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PG"><span>PostgreSQL</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TS"><span>TypeScript</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma"><span>Figma</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"><span>Docker</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"><span>Git</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux"><span>Linux</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" alt="GraphQL"><span>GraphQL</span></div>
+        <div class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" alt="Redux"><span>Redux</span></div>
+      </div>
+    </div>
+    <div class="skills-exp-bar" data-reveal>
+      <div class="exp-cell"><div class="exp-big">1.5<span class="exp-unit">+</span></div><div class="exp-lbl">Years Experience</div></div>
+      <div class="exp-cell"><div class="exp-big">9<span class="exp-unit">+</span></div><div class="exp-lbl">Projects Shipped</div></div>
+      <div class="exp-cell"><div class="exp-big">8<span class="exp-unit">+</span></div><div class="exp-lbl">Happy Clients</div></div>
+      <div class="exp-cell"><div class="exp-big">94<span class="exp-unit">%</span></div><div class="exp-lbl">Client Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-header" data-reveal>
+    <div>
+      <div class="section-label">// selected work</div>
+      <h2 class="section-title">Projects That<br><span class="accent">Speak for Themselves</span></h2>
+    </div>
+    <a href="#contact" class="btn-ghost" style="text-decoration:none">See All Work →</a>
+  </div>
+  <div class="portfolio-grid">
+    <div class="p-card" data-reveal data-delay="1">
+      <div class="p-card-media"><video autoplay loop muted playsinline><source src="videos/video1.mp4" type="video/mp4"></video></div>
+    </div>
+    <div class="p-card" data-reveal data-delay="2">
+      <div class="p-card-media"><video autoplay loop muted playsinline><source src="videos/video2.mp4" type="video/mp4"></video></div>
+    </div>
+    <div class="p-card" data-reveal data-delay="3">
+      <div class="p-card-media"><video autoplay loop muted playsinline><source src="videos/video3.mp4" type="video/mp4"></video></div>
+    </div>
+    <div class="p-card" data-reveal data-delay="1">
+      <div class="p-card-media"><video autoplay loop muted playsinline><source src="videos/video4.mp4" type="video/mp4"></video></div>
+    </div>
+    <div class="p-card" data-reveal data-delay="2">
+      <div class="p-card-media"><video autoplay loop muted playsinline><source src="videos/video5.mp4" type="video/mp4"></video></div>
+    </div>
+    <div class="p-card" data-reveal data-delay="3">
+      <div class="p-card-media"><video autoplay loop muted playsinline><source src="videos/video6.mp4" type="video/mp4"></video></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-shell" data-reveal>
+    <div class="contact-glow"></div>
+    <div class="contact-top">
+      <div class="section-label">// let's connect</div>
+      <h2 class="section-title">Got a Project?<br>Let's <span class="accent">Build It.</span></h2>
+      <p class="section-sub">Have a vision or a project in mind? Drop a message below and let's turn it into reality.</p>
+    </div>
+    <form class="contact-form" onsubmit="submitForm(event)">
+      <div class="fg">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="John Doe" required>
+      </div>
+      <div class="fg">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="john@example.com" required>
+      </div>
+      <div class="fg span2">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="Project Discussion...">
+      </div>
+      <div class="fg span2">
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Tell me briefly about your business goals..."></textarea>
+      </div>
+      <div class="contact-submit">
+        <button type="submit" class="btn-primary"><span>Send Message</span><span>→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Arvind<em>Dhasappan</em></div>
+  <p>© 2025 Arvind Dhasappan. Built with precision.</p>
+  <div class="f-socials">
+    <a class="f-social" href="https://www.linkedin.com/in/arvind-dhasappan-a36934276/" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn">
+    </a>
+    <a class="f-social" href="https://github.com/arvind10000/" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" style="filter:invert(1)">
+    </a>
+  </div>
+</footer>
+
+<!-- ── FLOATING CONTACT BUTTONS (NEW) ── -->
+<div class="float-contact">
+  <!-- WhatsApp -->
+  <a class="float-btn wa"
+     href="https://wa.me/917010831940"
+     target="_blank"
+     rel="noopener"
+     data-tip="WhatsApp Me">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+  <!-- Phone -->
+  <a class="float-btn ph"
+     href="tel:+917010831940"
+     data-tip="Call +91 70108 31940">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal-box"></div>
+</div>
+
+<script>
+/* ── CURSOR ── */
+const $o=document.getElementById('cur-outer'),$d=document.getElementById('cur-dot'),$g=document.getElementById('mag-glow');
+let mx=0,my=0,ox=0,oy=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  $d.style.left=mx+'px';$d.style.top=my+'px';
+  $g.style.left=mx+'px';$g.style.top=my+'px';
+});
+(function lerp(){
+  ox+=(mx-ox)*.1;oy+=(my-oy)*.1;
+  $o.style.left=ox+'px';$o.style.top=oy+'px';
+  requestAnimationFrame(lerp);
+})();
+document.querySelectorAll('a,button,[onclick]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+/* ── SERVICE CARD SPOTLIGHT ── */
+document.querySelectorAll('.svc-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+
+/* ── NAV SCROLL & ACTIVE ── */
+const $nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  $nav.classList.toggle('scrolled',scrollY>80);
+  const ids=['home','services','about','skills','portfolio','contact'];
+  let cur='home';
+  ids.forEach(id=>{const el=document.getElementById(id);if(el&&scrollY>=el.offsetTop-130)cur=id});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{ passive:true });
+
+/* ── MOBILE MENU ── */
+function toggleMobile(){
+  const hb=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+  hb.classList.toggle('open');mm.classList.toggle('open');
+  document.body.style.overflow=mm.classList.contains('open')?'hidden':'';
+}
+function closeMobile(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ── SCROLL REVEAL ── */
+const ro=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('revealed')});
+},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('[data-reveal]').forEach(el=>ro.observe(el));
+
+/* ── VIDEO: play/pause on viewport ── */
+const videoObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    const v=e.target.querySelector('video');
+    if(!v)return;
+    if(e.isIntersecting){v.play().catch(()=>{})}
+    else{v.pause()}
+  });
+},{threshold:0.2});
+document.querySelectorAll('.p-card').forEach(card=>videoObs.observe(card));
+
+/* ── CV DOWNLOAD ── */
+function downloadCV(e){
+  e.preventDefault();
+  const a=document.createElement('a');a.href='cv.pdf';a.download='ArvindDhasappan_CV.pdf';a.click();
+}
+
+/* ── CONTACT FORM → sends email via mailto ── */
+function submitForm(e){
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const subject=document.getElementById('subject').value.trim()||'Portfolio Enquiry';
+  const message=document.getElementById('message').value.trim();
+
+  const body=`Hi Arvind,%0A%0AMy name is ${encodeURIComponent(name)}.%0AEmail: ${encodeURIComponent(email)}%0A%0A${encodeURIComponent(message)}`;
+  window.location.href=`mailto:arvindhasappan2004@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+  /* Visual feedback */
+  const btn=e.target.querySelector('button[type=submit]');
+  const sp=btn.querySelectorAll('span')[0];
+  const orig=sp.textContent;
+  sp.textContent='Opening mail…';
+  btn.style.opacity='.75';
+  setTimeout(()=>{sp.textContent=orig;btn.style.opacity='';},3000);
+}
+
+/* ── MODAL DATA ── */
+const services={
+  'web-app':{icon:'💻',title:'Web Application Development',tagline:'Turning ideas into interactive, high-performance web apps',
+    desc:'I design and build full-stack web applications tailored to your exact business requirements — from MVPs to large-scale platforms with complex workflows.',
+    packages:[
+      {name:'Basic',price:'$499',per:'/project',features:['Landing page (5 sections)','Responsive design','Contact form','Basic SEO','1 revision round']},
+      {name:'Standard',price:'$999',per:'/project',hot:true,badge:'Popular',features:['Up to 10 pages','React or Next.js','API integration','Admin dashboard','3 revisions','1 month support']},
+      {name:'Premium',price:'$2,499',per:'/project',features:['Full-stack app','Auth & user roles','Payment integration','Database design','Deployment setup','3 months support']},
+    ],
+    includes:['React / Next.js','Node.js backend','MongoDB / PostgreSQL','REST API','Stripe / PayPal','Responsive UI','SEO ready','Deployment'],
+    cta:"Let's discuss your project and build something remarkable together."
+  },
+  'web-dev':{icon:'📈',title:'Website Development',tagline:'Static, dynamic, and e-commerce websites built to grow your business',
+    desc:'Whether you need a stunning static site, a dynamic CMS-powered website, or a full e-commerce store — I deliver pixel-perfect results on time.',
+    packages:[
+      {name:'Static Site',price:'$299',per:'/project',features:['HTML / CSS / JS','Up to 5 pages','Fully responsive','Fast loading','SEO meta tags','1 revision']},
+      {name:'Dynamic Site',price:'$799',per:'/project',hot:true,badge:'Popular',features:['CMS integration','Up to 15 pages','Blog / news','Contact forms','Admin panel','2 revisions','1 month support']},
+      {name:'E-Commerce',price:'$1,799',per:'/project',features:['Full online store','Product catalogue','Cart & checkout','Payment gateway','Order management','3 months support']},
+    ],
+    includes:['HTML5 / CSS3','JavaScript','WordPress / Headless','WooCommerce','Stripe','Google Analytics','Speed Optimisation','SSL Setup'],
+    cta:"Ready to go live? Let's build a website that converts visitors into customers."
+  },
+  'seo':{icon:'🔍',title:'SEO Optimization',tagline:'Rank higher, get found, grow organically',
+    desc:'Comprehensive SEO services — from technical audits to content strategy — that increase your organic visibility and drive real, measurable results.',
+    packages:[
+      {name:'Starter',price:'$199',per:'/month',features:['Website SEO audit','On-page (5 pages)','Keyword research','Meta tags & sitemap','Monthly report']},
+      {name:'Growth',price:'$499',per:'/month',hot:true,badge:'Popular',features:['Full technical audit','On-page (20 pages)','Content strategy','10 backlinks/month','Search Console setup','Bi-weekly reports']},
+      {name:'Authority',price:'$999',per:'/month',features:['Everything in Growth','Unlimited pages','25+ backlinks/month','Local SEO','Core Web Vitals','Competitor analysis']},
+    ],
+    includes:['Keyword Research','Technical Audit','On-Page SEO','Link Building','Core Web Vitals','Schema Markup','GA4','Monthly Reporting'],
+    cta:"Stop losing traffic to competitors. Let's build your SEO strategy today."
+  },
+  'logo':{icon:'✏️',title:'Logo & Brand Design',tagline:'Identities that make your brand impossible to forget',
+    desc:'A logo is the face of your business. I create unique, professional logos and complete brand identity systems that tell your story at a glance.',
+    packages:[
+      {name:'Logo Only',price:'$149',per:'/project',features:['3 unique concepts','2 revisions','PNG, SVG, PDF','Light & dark','Social media sizes']},
+      {name:'Brand Kit',price:'$349',per:'/project',hot:true,badge:'Popular',features:['5 concepts','Unlimited revisions','Full brand guidelines','Colour palette','Typography system','Business card']},
+      {name:'Full Identity',price:'$699',per:'/project',features:['Everything in Brand Kit','Letterhead & signature','Brand style guide','Stationery','Icon set','1 month support']},
+    ],
+    includes:['AI / EPS Vector','PNG transparent','PDF print-ready','Brand guidelines','Social kit','Favicon','Dark & light','All formats'],
+    cta:"Your brand deserves an identity that stands out. Let's create it."
+  },
+  'graphic':{icon:'🎨',title:'Graphic Design',tagline:'Visual content that captures attention and communicates clearly',
+    desc:'From social media posts to marketing banners and pitch decks — I create polished, on-brand visuals that make your content impossible to ignore.',
+    packages:[
+      {name:'Social Pack',price:'$99',per:'/month',features:['10 social posts','IG / FB / LinkedIn','Consistent style','Source files','2 revisions']},
+      {name:'Marketing',price:'$249',per:'/project',hot:true,badge:'Popular',features:['Posters & banners','Email newsletter','Presentation template','Event graphics','3 revisions','Print & web formats']},
+      {name:'Full Suite',price:'$499',per:'/month',features:['30 social posts','All platforms','Custom illustrations','Infographics','Content calendar','Priority support']},
+    ],
+    includes:['Adobe Photoshop','Illustrator','Figma','Canva Pro','Web & print','Source files','Brand consistency','Fast turnaround'],
+    cta:"Consistent visuals build trust. Let's design your next campaign."
+  },
+  'video':{icon:'🎬',title:'Video Editing',tagline:'Raw footage transformed into compelling stories',
+    desc:'I edit your video content into polished, engaging productions — complete with transitions, colour grading, motion graphics, and professional sound design.',
+    packages:[
+      {name:'Short Form',price:'$79',per:'/video',features:['Up to 90 seconds','Cuts & transitions','Music sync','Captions','Optimised for Reels/TikTok','2 revisions']},
+      {name:'Long Form',price:'$249',per:'/video',hot:true,badge:'Popular',features:['Up to 20 minutes','Colour grading','Motion graphics','Intro / outro','Sound design','3 revisions']},
+      {name:'Production',price:'$599',per:'/video',features:['No length limit','Advanced grade','Custom animations','Thumbnail design','Multiple exports','Unlimited revisions']},
+    ],
+    includes:['Premiere Pro','After Effects','Colour Grading','Motion Graphics','Sound Design','Subtitles','Thumbnail','MP4 / MOV'],
+    cta:"Let's turn your footage into content people actually watch and share."
+  }
+};
+
+function openModal(id){
+  const s=services[id];if(!s)return;
+  const pkgs=s.packages.map(p=>`
+    <div class="pkg${p.hot?' hot':''}">
+      <div class="pkg-name">${p.name}${p.badge?`<span class="pkg-badge">${p.badge}</span>`:''}</div>
+      <div class="pkg-price">${p.price}<small>${p.per}</small></div>
+      <ul class="pkg-features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+    </div>`).join('');
+  const tags=s.includes.map(t=>`<span class="modal-tag">${t}</span>`).join('');
+  document.getElementById('modal-box').innerHTML=`
+    <div class="modal-hd">
+      <div class="modal-hd-left">
+        <div class="modal-icon">${s.icon}</div>
+        <div><h2>${s.title}</h2><p class="tagline">${s.tagline}</p></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc">${s.desc}</p>
+      <div class="modal-lbl">Packages & Pricing</div>
+      <div class="pkg-row">${pkgs}</div>
+      <hr class="modal-divider">
+      <div class="modal-lbl">What's Included</div>
+      <div class="modal-tags">${tags}</div>
+      <div class="modal-cta-bar">
+        <p>${s.cta}</p>
+        <a href="#contact" class="btn-primary" onclick="closeModal()"><span>Get a Quote</span><span>→</span></a>
+      </div>
+    </div>`;
+  document.getElementById('modal-bg').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');document.body.style.overflow=''}
+function closeModalOnBg(e){if(e.target===document.getElementById('modal-bg'))closeModal()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()})
+</script>
+</body>
+</html>
